@@ -90,7 +90,7 @@ kind: Deployment
 metadata:
   name: api-node
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: api-node
@@ -118,10 +118,10 @@ spec:
           # Part B, step 3: remove the # from the next four lines.
           # api-node closes its port the moment it gets SIGTERM, but the Service can still send it requests
           # for a second or two. Waiting 5 s before the SIGTERM lets the pod leave the Service first.
-          # lifecycle:
-          #   preStop:
-          #     exec:
-          #       command: ["sleep", "5"]
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
       # spread the copies over the two workers
       topologySpreadConstraints:
         - maxSkew: 1
